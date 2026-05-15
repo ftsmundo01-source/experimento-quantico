@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Experimento de Colapso Quântico - 1M</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background: #050508; color: #00ff88; font-family: 'Orbitron', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { border: 1px solid #333; padding: 40px; border-radius: 20px; width: 550px; text-align: center; background: #0a0a0f; box-shadow: 0 0 50px rgba(0,0,0,0.8); }
+        
+        .header { border-bottom: 1px solid #1a1a1a; padding-bottom: 20px; margin-bottom: 20px; }
+        .status-tag { font-size: 0.7em; color: #00ff88; border: 1px solid #00ff88; padding: 5px 10px; border-radius: 50px; text-transform: uppercase; }
+
+        .meter-container { height: 10px; background: #111; border-radius: 5px; margin: 30px 0; overflow: hidden; display: flex; }
+        #bar-sim { width: 50%; background: #00ff88; transition: 0.1s; }
+        #bar-nao { width: 50%; background: #ff3366; transition: 0.1s; }
+
+        .display-main { display: flex; justify-content: space-between; align-items: center; margin: 20px 0; }
+        .val-box { flex: 1; }
+        .perc-big { font-size: 2.2em; font-weight: 700; display: block; }
+        .label { font-size: 0.8em; color: #555; }
+
+        #final-verdict { font-size: 1.2em; margin-top: 20px; color: #fff; text-shadow: 0 0 10px #00ff88; min-height: 1.5em; }
+
+        button { background: transparent; color: #00ff88; border: 1px solid #00ff88; padding: 20px; width: 100%; cursor: pointer; font-family: 'Orbitron'; font-weight: bold; letter-spacing: 2px; }
+        button:hover { background: #00ff88; color: #000; }
+        button:disabled { border-color: #222; color: #222; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <span class="status-tag" id="status-text">Pronto para Observação</span>
+    </div>
+
+    <div class="display-main">
+        <div class="val-box">
+            <span class="perc-big" id="resSim" style="color: #00ff88;">50.0%</span>
+            <span class="label">SIM</span>
+        </div>
+        <div style="font-size: 1.5em; color: #111;">VS</div>
+        <div class="val-box">
+            <span class="perc-big" id="resNao" style="color: #ff3366;">50.0%</span>
+            <span class="label">NÃO</span>
+        </div>
+    </div>
+
+    <div class="meter-container">
+        <div id="bar-sim"></div>
+        <div id="bar-nao"></div>
+    </div>
+
+    <div id="final-verdict"></div>
+
+    <button id="btnAction" onclick="iniciarFluxo()">INICIAR COLAPSO (1.000.000)</button>
+    <p style="font-size: 0.6em; color: #222; margin-top: 20px;">FONTE: VÁCUO QUÂNTICO + RUÍDO BIO-MECÂNICO</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
